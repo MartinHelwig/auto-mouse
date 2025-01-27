@@ -160,7 +160,7 @@ jobs:
       
       - name: Publish Test Report
         if: success() || failure() # always run even if the previous step fails
-        uses: mikepenz/action-junit-report@a427a90771729d8f85b6ab0cdaa1a5929cab985d # v5
+        uses: mikepenz/action-junit-report@ee6b445351cd81e2f73a16a0e52d598aeac2197f # v5
         with:
           report_paths: target/surefire-reports/TEST-*.xml
           detailed_summary: true
