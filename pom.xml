@@ -717,6 +717,8 @@ SPDX-License-Identifier: MIT
 				<artifactId>dependency-check-maven</artifactId>
 				<version>${dependency-check-maven.version}</version>
 				<configuration>
+					<dataDirectory>${dependency-check-maven.dataDirectory}</dataDirectory>
+					<nvdApiKey>${dependency-check-maven.nvdApiKey}</nvdApiKey>
 					<nvdValidForHours>6</nvdValidForHours>
 					<hostedSuppressionsValidForHours>6</hostedSuppressionsValidForHours>
 					<prettyPrint>true</prettyPrint>
