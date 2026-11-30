@@ -121,6 +121,7 @@ SPDX-License-Identifier: MIT
 		<nsis-maven-plugin.version>1.0.6</nsis-maven-plugin.version>
 		<mvn-jlink-wrapper.version>1.2.4</mvn-jlink-wrapper.version>
 		<properties-maven-plugin.version>1.2.1</properties-maven-plugin.version>
+		<build-helper-maven-plugin.version>3.6.1</build-helper-maven-plugin.version>
 	</properties>
 
 	<dependencies>
@@ -154,6 +155,21 @@ SPDX-License-Identifier: MIT
 
 	<build>
 		<plugins>
+			<plugin>
+				<groupId>org.codehaus.mojo</groupId>
+				<artifactId>build-helper-maven-plugin</artifactId>
+				<version>${build-helper-maven-plugin.version}</version>
+				<executions>
+					<execution>
+						<id>parse-project-version</id>
+						<phase>initialize</phase>
+						<goals>
+							<goal>parse-version</goal>
+						</goals>
+					</execution>
+				</executions>
+			</plugin>
+
 			<plugin>
 				<groupId>org.codehaus.mojo</groupId>
 				<artifactId>properties-maven-plugin</artifactId>
@@ -583,10 +599,10 @@ SPDX-License-Identifier: MIT
 					<compressionIsFinal>true</compressionIsFinal>
 					<compressionDictSize>64</compressionDictSize>
 					<defines>
-						<PRODUCT_MAJOR_VERSION>${project.artifact.selectedVersion.majorVersion}</PRODUCT_MAJOR_VERSION>
-						<PRODUCT_MINOR_VERSION>${project.artifact.selectedVersion.minorVersion}</PRODUCT_MINOR_VERSION>
-						<PRODUCT_PATCH_VERSION>${project.artifact.selectedVersion.incrementalVersion}</PRODUCT_PATCH_VERSION>
-						<PRODUCT_BUILD_VERSION>${project.artifact.selectedVersion.buildNumber}</PRODUCT_BUILD_VERSION>
+						<PRODUCT_MAJOR_VERSION>${parsedVersion.majorVersion}</PRODUCT_MAJOR_VERSION>
+						<PRODUCT_MINOR_VERSION>${parsedVersion.minorVersion}</PRODUCT_MINOR_VERSION>
+						<PRODUCT_PATCH_VERSION>${parsedVersion.incrementalVersion}</PRODUCT_PATCH_VERSION>
+						<PRODUCT_BUILD_VERSION>${parsedVersion.buildNumber}</PRODUCT_BUILD_VERSION>
 					</defines>
 				</configuration>
 				<executions>
