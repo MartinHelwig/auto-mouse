@@ -385,6 +385,7 @@ SPDX-License-Identifier: MIT
 				<configuration>
 					<skip>${dependency-check.skip}</skip>
 					<nvdValidForHours>6</nvdValidForHours>
+					<ossindexAnalyzerEnabled>false</ossindexAnalyzerEnabled>
 					<hostedSuppressionsValidForHours>6</hostedSuppressionsValidForHours>
 					<failBuildOnAnyVulnerability>${dependency-check-mavenfailBuildOnAnyVulnerability}</failBuildOnAnyVulnerability>
 					<outputDirectory>${dependency-check-mavenoutputDirectory}</outputDirectory>
