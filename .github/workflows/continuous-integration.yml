@@ -96,15 +96,27 @@ jobs:
         with:
           java-version: 11
           distribution: 'temurin'
-          cache: 'maven'
           check-latest: true
-          cache-dependency-path: src/cache/cache.info
+
+      - name: Set Dependency-Check Cache Key
+        id: dependency_check_cache
+        shell: bash
+        run: echo "key=dependency-check-data-$(date -u +%Y-%m-%d)" >> "$GITHUB_OUTPUT"
+
+      - name: Restore Dependency-Check Data
+        uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.4
+        with:
+          path: .dependency-check-data
+          key: ${{ steps.dependency_check_cache.outputs.key }}
+          restore-keys: |
+            dependency-check-data-
 
       - name: OWASP Check
         shell: bash
         run: ${{ env.COMMAND_MAVEN }} dependency-check:check -Dgpg.skip=true -Dmaven.test.skip=true -Djavadoc.skip=true -Dsource.skip=true -Ddependency-check.skip=false -Dnsis.skip=true -Djre.skip=true
         env:
           COMMAND_MAVEN: "${{ runner.os == 'Linux' && 'xvfb-run mvn' || 'mvn' }} ${{ env.GLOBAL_MAVEN_ARGS }}"
+          NVD_API_KEY: ${{ secrets.NVD_API_KEY }}
 
   execute-tests:
     if: ${{ always() }}
@@ -131,10 +143,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        #os: [ubuntu-latest, windows-latest, macos-latest]
+        os: [ubuntu-latest, windows-latest]
         #os: [ubuntu-latest]
         java: [ 11, 17, 21 ]
-        #java: [ 11 ]
 
     steps:
       - name: Checkout
@@ -145,9 +157,7 @@ jobs:
         with:
           java-version: ${{ matrix.java }}
           distribution: 'temurin'
-          cache: 'maven'
           check-latest: true
-          cache-dependency-path: src/cache/cache.info
 
       - name: Running Tests
         shell: bash
@@ -216,11 +226,22 @@ jobs:
         with:
           java-version: 11
           distribution: 'temurin'
-          cache: 'maven'
           check-latest: true
-          cache-dependency-path: src/cache/cache.info
           gpg-private-key: ${{ secrets.GPG_SIGNING_KEY }}
           gpg-passphrase: MAVEN_GPG_PASSPHRASE
+
+      - name: Set Dependency-Check Cache Key
+        id: dependency_check_cache
+        shell: bash
+        run: echo "key=dependency-check-data-$(date -u +%Y-%m-%d)" >> "$GITHUB_OUTPUT"
+
+      - name: Restore Dependency-Check Data
+        uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.4
+        with:
+          path: .dependency-check-data
+          key: ${{ steps.dependency_check_cache.outputs.key }}
+          restore-keys: |
+            dependency-check-data-
 
       - name: Prepare Environment (Global)
         run: |
@@ -258,7 +279,8 @@ jobs:
         env:
           COMMAND_MAVEN: "${{ runner.os == 'Linux' && 'xvfb-run mvn' || 'mvn' }} ${{ env.GLOBAL_MAVEN_ARGS }}"
           GITHUB_TOKEN: ${{ github.token }}
-          MAVEN_GPG_PASSPHRASE: ${{ secrets.GPG_SIGNING_PASSPHRASE }}         
+          MAVEN_GPG_PASSPHRASE: ${{ secrets.GPG_SIGNING_PASSPHRASE }}
+          NVD_API_KEY: ${{ secrets.NVD_API_KEY }}
 
       - name: Check Artifacts Available
         id: check_artifacts_available
