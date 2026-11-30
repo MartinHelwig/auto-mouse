@@ -91,13 +91,15 @@ SPDX-License-Identifier: MIT
 
 		<dependency-check-maven.failBuildOnAnyVulnerability>true</dependency-check-maven.failBuildOnAnyVulnerability>
 		<dependency-check-maven.outputDirectory>${project.basedir}/target/reports/dependency-check</dependency-check-maven.outputDirectory>
+		<dependency-check-maven.dataDirectory>${project.basedir}/.dependency-check-data</dependency-check-maven.dataDirectory>
+		<dependency-check-maven.nvdApiKey>${env.NVD_API_KEY}</dependency-check-maven.nvdApiKey>
 
 		<!-- dependency versions -->
 		<commons.logging.version>1.3.4</commons.logging.version>
 		<log4j.version>2.25.4</log4j.version>
 		<junit.version>5.11.3</junit.version>
 		<junit.platform.version>1.9.2</junit.platform.version>
-		<dependency-check-maven.version>11.1.0</dependency-check-maven.version>
+		<dependency-check-maven.version>13.0.0</dependency-check-maven.version>
 
 		<!-- plugin versions -->
 		<maven-surefire.version>3.5.2</maven-surefire.version>
@@ -112,13 +114,14 @@ SPDX-License-Identifier: MIT
 		<maven-checkstyle-plugin.version>3.6.0</maven-checkstyle-plugin.version>
 		<maven-jxr-plugin.version>3.6.0</maven-jxr-plugin.version>
 		<maven-antrun-plugin.version>3.1.0</maven-antrun-plugin.version>
-		<maven-gpg-plugin.version>3.2.7</maven-gpg-plugin.version>
+		<maven-gpg-plugin.version>3.2.8</maven-gpg-plugin.version>
 		<jacoco-maven-plugin.version>0.8.12</jacoco-maven-plugin.version>
 		<buildnumber-maven-plugin.version>3.2.0</buildnumber-maven-plugin.version>
 		<git-commit-id-maven-plugin.version>9.0.1</git-commit-id-maven-plugin.version>
 		<nsis-maven-plugin.version>1.0.6</nsis-maven-plugin.version>
 		<mvn-jlink-wrapper.version>1.2.6</mvn-jlink-wrapper.version>
 		<properties-maven-plugin.version>1.2.1</properties-maven-plugin.version>
+		<build-helper-maven-plugin.version>3.6.1</build-helper-maven-plugin.version>
 	</properties>
 
 	<dependencies>
@@ -152,6 +155,21 @@ SPDX-License-Identifier: MIT
 
 	<build>
 		<plugins>
+			<plugin>
+				<groupId>org.codehaus.mojo</groupId>
+				<artifactId>build-helper-maven-plugin</artifactId>
+				<version>${build-helper-maven-plugin.version}</version>
+				<executions>
+					<execution>
+						<id>parse-project-version</id>
+						<phase>initialize</phase>
+						<goals>
+							<goal>parse-version</goal>
+						</goals>
+					</execution>
+				</executions>
+			</plugin>
+
 			<plugin>
 				<groupId>org.codehaus.mojo</groupId>
 				<artifactId>properties-maven-plugin</artifactId>
@@ -384,7 +402,10 @@ SPDX-License-Identifier: MIT
 				<version>${dependency-check-maven.version}</version>
 				<configuration>
 					<skip>${dependency-check.skip}</skip>
+					<dataDirectory>${dependency-check-maven.dataDirectory}</dataDirectory>
+					<nvdApiKey>${dependency-check-maven.nvdApiKey}</nvdApiKey>
 					<nvdValidForHours>6</nvdValidForHours>
+					<ossindexAnalyzerEnabled>false</ossindexAnalyzerEnabled>
 					<hostedSuppressionsValidForHours>6</hostedSuppressionsValidForHours>
 					<failBuildOnAnyVulnerability>${dependency-check-mavenfailBuildOnAnyVulnerability}</failBuildOnAnyVulnerability>
 					<outputDirectory>${dependency-check-mavenoutputDirectory}</outputDirectory>
@@ -578,10 +599,10 @@ SPDX-License-Identifier: MIT
 					<compressionIsFinal>true</compressionIsFinal>
 					<compressionDictSize>64</compressionDictSize>
 					<defines>
-						<PRODUCT_MAJOR_VERSION>${project.artifact.selectedVersion.majorVersion}</PRODUCT_MAJOR_VERSION>
-						<PRODUCT_MINOR_VERSION>${project.artifact.selectedVersion.minorVersion}</PRODUCT_MINOR_VERSION>
-						<PRODUCT_PATCH_VERSION>${project.artifact.selectedVersion.incrementalVersion}</PRODUCT_PATCH_VERSION>
-						<PRODUCT_BUILD_VERSION>${project.artifact.selectedVersion.buildNumber}</PRODUCT_BUILD_VERSION>
+						<PRODUCT_MAJOR_VERSION>${parsedVersion.majorVersion}</PRODUCT_MAJOR_VERSION>
+						<PRODUCT_MINOR_VERSION>${parsedVersion.minorVersion}</PRODUCT_MINOR_VERSION>
+						<PRODUCT_PATCH_VERSION>${parsedVersion.incrementalVersion}</PRODUCT_PATCH_VERSION>
+						<PRODUCT_BUILD_VERSION>${parsedVersion.buildNumber}</PRODUCT_BUILD_VERSION>
 					</defines>
 				</configuration>
 				<executions>
@@ -696,6 +717,8 @@ SPDX-License-Identifier: MIT
 				<artifactId>dependency-check-maven</artifactId>
 				<version>${dependency-check-maven.version}</version>
 				<configuration>
+					<dataDirectory>${dependency-check-maven.dataDirectory}</dataDirectory>
+					<nvdApiKey>${dependency-check-maven.nvdApiKey}</nvdApiKey>
 					<nvdValidForHours>6</nvdValidForHours>
 					<hostedSuppressionsValidForHours>6</hostedSuppressionsValidForHours>
 					<prettyPrint>true</prettyPrint>
