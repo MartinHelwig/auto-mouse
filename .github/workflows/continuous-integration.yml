@@ -116,6 +116,7 @@ jobs:
         run: ${{ env.COMMAND_MAVEN }} dependency-check:check -Dgpg.skip=true -Dmaven.test.skip=true -Djavadoc.skip=true -Dsource.skip=true -Ddependency-check.skip=false -Dnsis.skip=true -Djre.skip=true
         env:
           COMMAND_MAVEN: "${{ runner.os == 'Linux' && 'xvfb-run mvn' || 'mvn' }} ${{ env.GLOBAL_MAVEN_ARGS }}"
+          NVD_API_KEY: ${{ secrets.NVD_API_KEY }}
 
   execute-tests:
     if: ${{ always() }}
@@ -278,7 +279,8 @@ jobs:
         env:
           COMMAND_MAVEN: "${{ runner.os == 'Linux' && 'xvfb-run mvn' || 'mvn' }} ${{ env.GLOBAL_MAVEN_ARGS }}"
           GITHUB_TOKEN: ${{ github.token }}
-          MAVEN_GPG_PASSPHRASE: ${{ secrets.GPG_SIGNING_PASSPHRASE }}         
+          MAVEN_GPG_PASSPHRASE: ${{ secrets.GPG_SIGNING_PASSPHRASE }}
+          NVD_API_KEY: ${{ secrets.NVD_API_KEY }}
 
       - name: Check Artifacts Available
         id: check_artifacts_available
