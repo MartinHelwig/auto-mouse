@@ -9,7 +9,7 @@ name: Dependency Check
 on:
   workflow_dispatch:
   schedule:
-    - cron: 0 6 * * SUN
+    - cron: 0 6 * * *
 
 # Declare default permissions as read only.
 permissions: read-all
