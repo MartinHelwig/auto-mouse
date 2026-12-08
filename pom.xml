@@ -121,7 +121,7 @@ SPDX-License-Identifier: MIT
 		<nsis-maven-plugin.version>1.0.6</nsis-maven-plugin.version>
 		<mvn-jlink-wrapper.version>1.2.6</mvn-jlink-wrapper.version>
 		<properties-maven-plugin.version>1.4.0</properties-maven-plugin.version>
-		<build-helper-maven-plugin.version>3.6.1</build-helper-maven-plugin.version>
+		<build-helper-maven-plugin.version>3.9.0</build-helper-maven-plugin.version>
 	</properties>
 
 	<dependencies>
