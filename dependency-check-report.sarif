@@ -5,8 +5,8 @@
     "tool" : {
       "driver" : {
         "name" : "dependency-check",
-        "version" : "9.0.9",
-        "informationUri" : "https://jeremylong.github.io/DependencyCheck/",
+        "version" : "13.0.0",
+        "informationUri" : "https://dependency-check.github.io/DependencyCheck/",
         "rules" : [ ],
         "properties" : {
           "disclaimer" : "Dependency-Check is an open source tool performing a best effort analysis of 3rd party dependencies; false positives and false negatives may exist in the analysis performed by the tool. Use of the tool and the reporting provided constitutes acceptance for use in an AS IS condition, and there are NO warranties, implied or otherwise, with regard to the analysis or its use. Any use of the tool and the reporting provided is at the user's risk. In no event shall the copyright holder or OWASP be held liable for any damages whatsoever arising out of or in connection with the use of this tool, the analysis performed, or the resulting report.",
@@ -14,44 +14,44 @@
           "cisa" : "This report may contain data retrieved from the CISA Known Exploited Vulnerability Catalog: https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
           "npm" : "This report may contain data retrieved from the the Github Advisory Database (via NPM Audit API): https://github.com/advisories/",
           "retirejs" : "This report may contain data retrieved from the RetireJS community: https://retirejs.github.io/retire.js/",
-          "ossindex" : "This report may contain data retrieved from the Sonatype OSS Index: https://ossindex.sonatype.org",
-          "NVD API Last Checked" : "2024-03-12T19:34:23Z",
-          "NVD API Last Modified" : "2024-03-12T19:15:48Z"
+          "ossindex" : "This report may contain data retrieved from the Sonatype Guide OSS Index API: https://www.sonatype.com/products/sonatype-guide/oss-index-users",
+          "NVD API Last Checked" : "2026-12-12T15:46:02Z",
+          "NVD API Last Modified" : "2026-12-12T13:19:01Z"
         }
       }
     },
     "artifacts" : [ {
       "description" : {
-        "text" : "Apache Commons Logging is a thin adapter allowing configurable bridging to other,\n    well known logging systems."
+        "text" : "Apache Commons Logging is a thin adapter allowing configurable bridging to other,\n    well-known logging systems."
       },
       "location" : {
-        "uri" : "file:///home/runner/.m2/repository/commons-logging/commons-logging/1.3.0/commons-logging-1.3.0.jar"
+        "uri" : "file:///home/runner/.m2/repository/commons-logging/commons-logging/1.4.0/commons-logging-1.4.0.jar"
       },
       "hashes" : {
-        "md5" : "522cc4b1f42b7db1554474cb989adfb2",
-        "sha1" : "f5e064b541f5c5fbc5e4fb49c4e8cd4eabb3afd6",
-        "sha256" : "66d3c980470b99b0c511dad3dfc0ae7b265ec1fb144e96bc0253a8a175fd34d9"
+        "md5" : "954e27d33e55e587a4694d5952a0c5c6",
+        "sha1" : "e8f6313365dfa0580e49c58837afc8caa9b4ce05",
+        "sha256" : "d175dbd751dd782a63bde28c7a039520e971f25e84b79c19b8435edc3603e0dc"
       },
       "properties" : {
         "license" : "https://www.apache.org/licenses/LICENSE-2.0.txt",
-        "id1" : "pkg:maven/commons-logging/commons-logging@1.3.0"
+        "id1" : "pkg:maven/commons-logging/commons-logging@1.4.0"
       }
     }, {
       "description" : {
-        "text" : "The Apache Log4j Implementation"
+        "text" : "A versatile, industrial-grade, and reference implementation of the Log4j API.\n    It bundles a rich set of components to assist various use cases:\n    Appenders targeting files, network sockets, databases, SMTP servers;\n    Layouts that can render CSV, HTML, JSON, Syslog, etc. formatted outputs;\n    Filters that can be configured using log event rates, regular expressions, scripts, time, etc.\n    It contains several extension points to introduce custom components, if needed."
       },
       "location" : {
-        "uri" : "file:///home/runner/.m2/repository/org/apache/logging/log4j/log4j-core/2.23.0/log4j-core-2.23.0.jar"
+        "uri" : "file:///home/runner/.m2/repository/org/apache/logging/log4j/log4j-core/2.26.1/log4j-core-2.26.1.jar"
       },
       "hashes" : {
-        "md5" : "d771856ad69fd530e42778a4d18b2d32",
-        "sha1" : "fe82862c4294275ed64623e8b04946e3c4cb658a",
-        "sha256" : "0fef441ee938719f635db7ef21ad5b1ddf7d5bf8f5abf5eca8f29c3f432681db"
+        "md5" : "915f6e01608f3d5d61b8725ce226b30a",
+        "sha1" : "1941359537713285d224714f63ca4e5cf004d575",
+        "sha256" : "2ec8c3bf5a6d7c89be8620116a2fc973f7dda1ad0261ad393c4d4726edfd3dcb"
       },
       "properties" : {
         "license" : "Apache-2.0: https://www.apache.org/licenses/LICENSE-2.0.txt",
-        "id2" : "pkg:maven/org.apache.logging.log4j/log4j-core@2.23.0",
-        "vid1" : "cpe:2.3:a:apache:log4j:2.23.0:*:*:*:*:*:*:*"
+        "id2" : "pkg:maven/org.apache.logging.log4j/log4j-core@2.26.1",
+        "vid1" : "cpe:2.3:a:apache:log4j:2.26.1:*:*:*:*:*:*:*"
       }
     } ],
     "results" : [ ]
