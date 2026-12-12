@@ -330,49 +330,18 @@ jobs:
           COMMAND_MAVEN: "${{ runner.os == 'Linux' && 'xvfb-run mvn' || 'mvn' }} ${{ env.GLOBAL_MAVEN_ARGS }}"
           GITHUB_TOKEN: ${{ github.token }}
 
-      - name: Upload Release Artifact (tar.gz)
+      - name: Upload Release Artifacts
         if: ${{ github.event_name == 'release' && github.event.action == 'created' }}
-        uses: actions/upload-release-asset@e8f9f06c4b078e705bd2ea027f0926603fc9b4d5 # v1.0.2
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
+        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
         with:
-          upload_url: ${{ github.event.release.upload_url }}
-          asset_path: target/${{ steps.check_artifacts_available.outputs.targz_filename }}
-          asset_name: ${{ steps.check_artifacts_available.outputs.targz_filename }}
-          asset_content_type: application/gzip
-
-      - name: Upload Release Artifact (tar.gz) Signature
-        if: ${{ github.event_name == 'release' && github.event.action == 'created' }}
-        uses: actions/upload-release-asset@e8f9f06c4b078e705bd2ea027f0926603fc9b4d5 # v1.0.2
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-        with:
-          upload_url: ${{ github.event.release.upload_url }}
-          asset_path: target/${{ steps.check_artifacts_available.outputs.targz_filename }}.asc
-          asset_name: ${{ steps.check_artifacts_available.outputs.targz_filename }}.asc
-          asset_content_type: application/octet-stream
-        
-      - name: Upload Release Artifact (exe)
-        if: ${{ github.event_name == 'release' && github.event.action == 'created' }}
-        uses: actions/upload-release-asset@e8f9f06c4b078e705bd2ea027f0926603fc9b4d5 # v1.0.2
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-        with:
-          upload_url: ${{ github.event.release.upload_url }}
-          asset_path: target/${{ steps.check_artifacts_available.outputs.exe_filename }}
-          asset_name: ${{ steps.check_artifacts_available.outputs.exe_filename }}
-          asset_content_type: application/octet-stream
-
-      - name: Upload Release Artifact (exe) Signature
-        if: ${{ github.event_name == 'release' && github.event.action == 'created' }}
-        uses: actions/upload-release-asset@e8f9f06c4b078e705bd2ea027f0926603fc9b4d5 # v1.0.2
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-        with:
-          upload_url: ${{ github.event.release.upload_url }}
-          asset_path: target/${{ steps.check_artifacts_available.outputs.exe_filename }}.asc
-          asset_name: ${{ steps.check_artifacts_available.outputs.exe_filename }}.asc
-          asset_content_type: application/octet-stream
+          tag_name: ${{ github.event.release.tag_name }}
+          files: |
+            target/${{ steps.check_artifacts_available.outputs.targz_filename }}
+            target/${{ steps.check_artifacts_available.outputs.targz_filename }}.asc
+            target/${{ steps.check_artifacts_available.outputs.exe_filename }}
+            target/${{ steps.check_artifacts_available.outputs.exe_filename }}.asc
+          overwrite_files: false
+          fail_on_unmatched_files: true
 
   generate-authors-summary:
     if: ${{ always() }}
