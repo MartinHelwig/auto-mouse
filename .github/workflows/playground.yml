@@ -42,6 +42,7 @@ jobs:
       with:
         java-version: '11'
         distribution: 'temurin'
+        cache: maven
   
     - name: Publish GitHub Page
       run: xvfb-run mvn clean site site:stage scm-publish:publish-scm --no-transfer-progress

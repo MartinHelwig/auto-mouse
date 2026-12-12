@@ -44,6 +44,7 @@ jobs:
         java-version: '11'
         distribution: 'temurin'
         check-latest: true
+        cache: maven
 
     - name: Set Dependency-Check Cache Key
       id: dependency_check_cache

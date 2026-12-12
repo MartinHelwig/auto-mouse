@@ -97,6 +97,7 @@ jobs:
           java-version: 11
           distribution: 'temurin'
           check-latest: true
+          cache: maven
 
       - name: Set Dependency-Check Cache Key
         id: dependency_check_cache
@@ -158,6 +159,7 @@ jobs:
           java-version: ${{ matrix.java }}
           distribution: 'temurin'
           check-latest: true
+          cache: maven
 
       - name: Running Tests
         shell: bash
@@ -227,6 +229,7 @@ jobs:
           java-version: 11
           distribution: 'temurin'
           check-latest: true
+          cache: maven
           gpg-private-key: ${{ secrets.GPG_SIGNING_KEY }}
           gpg-passphrase: MAVEN_GPG_PASSPHRASE
 
